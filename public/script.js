@@ -2,80 +2,32 @@ const form = document.getElementById('chat-form');
 const input = document.getElementById('user-input');
 const chatBox = document.getElementById('chat-box');
 
-// Inject loading animation and markdown formatting styles dynamically
-const style = document.createElement('style');
-style.textContent = `
-  .typing-loader {
-    display: flex;
-    align-items: center;
-    gap: 5px;
-    height: 18px;
-    padding: 2px 0;
-  }
-  .typing-loader span {
-    width: 8px;
-    height: 8px;
-    background-color: #6c757d;
-    border-radius: 50%;
-    display: inline-block;
-    animation: typing-bounce 1.4s infinite ease-in-out both;
-  }
-  .typing-loader span:nth-child(1) {
-    animation-delay: -0.32s;
-  }
-  .typing-loader span:nth-child(2) {
-    animation-delay: -0.16s;
-  }
-  @keyframes typing-bounce {
-    0%, 80%, 100% { 
-      transform: scale(0);
-    } 40% { 
-      transform: scale(1.0);
-    }
-  }
-
-  /* Markdown formatting inside chat messages */
-  .message h1, .message h2, .message h3 {
-    margin: 12px 0 6px 0;
-    font-size: 1.1em;
-    font-weight: bold;
-    line-height: 1.3;
-  }
-  .message h1 { font-size: 1.3em; }
-  .message h2 { font-size: 1.2em; }
-  
-  .message p {
-    margin: 6px 0;
-    line-height: 1.4;
-  }
-  
-  .message ul, .message ol {
-    margin: 6px 0;
-    padding-left: 20px;
-    line-height: 1.4;
-  }
-  
-  .message li {
-    margin: 4px 0;
-  }
-  
-  .message a {
-    color: #0d6efd;
-    text-decoration: underline;
-  }
-  
-  .message code {
-    background-color: rgba(0, 0, 0, 0.05);
-    padding: 2px 4px;
-    border-radius: 4px;
-    font-family: monospace;
-    font-size: 0.9em;
-  }
-`;
-document.head.appendChild(style);
-
 // Keeps track of the history array to send to /api/chat
 let conversationHistory = [];
+
+// Initialize the Chat interface with a professional Welcome Screen
+function initChat() {
+  const welcomeHtml = `
+    <div class="welcome-screen">
+      <h3>Siap Menghadapi Wawancara Kerja? 💼</h3>
+      <p>Halo! Saya adalah <strong>Interview Prep Bot</strong>. Saya akan membantu Anda menyusun jawaban terbaik dan berlatih dengan memberikan umpan balik menggunakan metode <strong>STAR</strong>.</p>
+      <p style="font-size: 13px; margin-bottom: 12px; font-weight: 600; color: #475569;">Pilih salah satu opsi simulasi di bawah:</p>
+      <div class="suggestion-chips">
+        <button class="suggestion-chip" onclick="selectSuggestion('Junior Software Engineer')">💻 Junior Software Engineer</button>
+        <button class="suggestion-chip" onclick="selectSuggestion('Product Manager (Mid-Level)')">📈 Product Manager (Mid-Level)</button>
+        <button class="suggestion-chip" onclick="selectSuggestion('Digital Marketing Specialist (Fresh Graduate)')">🎯 Digital Marketing Specialist (Fresh Graduate)</button>
+      </div>
+    </div>
+  `;
+  chatBox.innerHTML = welcomeHtml;
+}
+
+// Handler when user clicks on a suggestion chip
+window.selectSuggestion = function (roleName) {
+  const promptMessage = `Halo! Saya ingin berlatih interview untuk posisi ${roleName}.`;
+  input.value = promptMessage;
+  form.dispatchEvent(new Event('submit'));
+};
 
 form.addEventListener('submit', async function (e) {
   e.preventDefault();
@@ -87,7 +39,7 @@ form.addEventListener('submit', async function (e) {
   appendMessage('user', userMessage);
   input.value = '';
 
-  // Show a temporary "Thinking..." bot message with a loading animation
+  // Show a temporary bot message with a loading animation
   const loadingHtml = `
     <div class="typing-loader">
       <span></span>
@@ -130,16 +82,20 @@ form.addEventListener('submit', async function (e) {
   } catch (error) {
     console.error('Error fetching chat response:', error);
     // Replace the loader with the error message
-    thinkingMessageElement.textContent = 'Failed to get response from server.';
+    thinkingMessageElement.textContent = 'Gagal memuat tanggapan dari server. Silakan coba kembali.';
   }
 });
 
 function appendMessage(sender, content, isHTML = false) {
+  // Remove the welcome screen if it's currently showing
+  const welcome = chatBox.querySelector('.welcome-screen');
+  if (welcome) {
+    chatBox.innerHTML = '';
+  }
+
   // Create a wrapper div to clear floats properly for each message row
   const wrapper = document.createElement('div');
-  wrapper.style.clear = 'both';
-  wrapper.style.display = 'block';
-  wrapper.style.width = '100%';
+  wrapper.classList.add('message-wrapper');
 
   const msg = document.createElement('div');
   msg.classList.add('message', sender);
@@ -257,3 +213,5 @@ function parseInline(text) {
   return parsed;
 }
 
+// Run the initializer on load
+initChat();

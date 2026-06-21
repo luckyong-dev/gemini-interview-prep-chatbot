@@ -1,20 +1,55 @@
 <!DOCTYPE html>
-<html lang="en">
+<html lang="id">
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
-  <title>Gemini AI Interview Preparation Chatbot</title>
+  <title>Interview Prep Bot - Latihan Wawancara Kerja</title>
+  <!-- Load Inter Font from Google Fonts for premium typography -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&display=swap" rel="stylesheet">
   <link rel="stylesheet" href="style.css"/>
 </head>
 <body>
-  <div class="container">
-    <h1>Gemini AI Interview Preparation Chatbot</h1>
+  <div class="chat-container">
+    <!-- Header with Avatar and Live Status -->
+    <header class="chat-header">
+      <div class="avatar-container">
+        <div class="avatar">
+          <svg viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg">
+            <path d="M12 14C14.7614 14 17 11.7614 17 9C17 6.23858 14.7614 4 12 4C9.23858 4 7 6.23858 7 9C7 11.7614 9.23858 14 12 14Z" fill="white"/>
+            <path d="M12 16C8.66667 16 2 18.3333 2 21.6667V23H22V21.6667C22 18.3333 15.3333 16 12 16Z" fill="white"/>
+          </svg>
+        </div>
+        <div class="status-indicator"></div>
+      </div>
+      <div class="header-info">
+        <h2>Interview Prep Bot</h2>
+        <p><span class="status-text">Online</span> • Asisten Persiapan Kerja</p>
+      </div>
+    </header>
+
+    <!-- Main Chat Area -->
     <div id="chat-box" class="chat-box"></div>
-    <form id="chat-form">
-      <input type="text" id="user-input" placeholder="Type your message..." autocomplete="off" required />
-      <button type="submit">Send</button>
+
+    <!-- Input Form -->
+    <form id="chat-form" class="chat-form">
+      <input 
+        type="text" 
+        id="user-input" 
+        placeholder="Ketik jawaban atau tanyakan persiapan interview..." 
+        autocomplete="off" 
+        required 
+      />
+      <button type="submit" id="send-btn">
+        <svg viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg">
+          <path d="M2.01 21L23 12L2.01 3L2 10L17 12L2 14L2.01 21Z" fill="currentColor"/>
+        </svg>
+        <span>Kirim</span>
+      </button>
     </form>
   </div>
+
   <script src="script.js"></script>
 </body>
 </html>
